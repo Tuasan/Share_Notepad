@@ -12,7 +12,7 @@ button:hover { opacity: 0.9; }
 .status { color: #2e7d32; font-size: 14px; margin: 12px 0; min-height: 20px; }
 textarea { width: 100%; min-height: 60vh; padding: 16px; font-size: 16px; line-height: 1.6; font-family: monospace; border: 1px solid #ddd; border-radius: 6px; resize: vertical; }
 textarea:focus, input:focus { outline: 2px solid #2e7d32; outline-offset: 1px; }
-.hint { color: #666; font-size: 13px; }
+
 @media (max-width: 600px) {
   main { padding: 12px; }
   .prefix { font-size: 16px; }
