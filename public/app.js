@@ -1,10 +1,22 @@
-// Client: one address bar, one button, load the note for that path at once.
 (function () {
   var nameInput = document.getElementById('nameInput');
   var openBtn = document.getElementById('openBtn');
   var downloadBtn = document.getElementById('downloadBtn');
   var editor = document.getElementById('editor');
   var statusEl = document.getElementById('status');
+  var noteTitleEl = document.getElementById('noteTitle');
+  var charCountEl = document.getElementById('charCount');
+  var wordCountEl = document.getElementById('wordCount');
+
+  function updateCounts() {
+    var text = editor.value || '';
+    if (charCountEl) charCountEl.textContent = text.length.toLocaleString('vi-VN') + ' ký tự';
+    if (wordCountEl) {
+      var words = text.trim() ? text.trim().split(/\s+/).length : 0;
+      wordCountEl.textContent = words.toLocaleString('vi-VN') + ' từ';
+    }
+    if (noteTitleEl && currentName) noteTitleEl.textContent = '/' + currentName;
+  }
 
   var currentName = '';
   var saveTimer = null;
@@ -53,8 +65,9 @@
         // This is the key fix: always replace the editor with the loaded note.
         editor.value = res.data.content || '';
         lastSaved = editor.value;
+        updateCounts();
         if (res.data.created) {
-          setStatus('Đã tạo ghi chú mới /' + name + ' - cứ gõ, nội dung tự lưu.');
+          setStatus('Đã tạo ghi chú mới /' + name + ' - input...');
         } else {
           setStatus('Đã mở ghi chú /' + name + '.');
         }
@@ -96,8 +109,7 @@
       setStatus('Tên ghi chú không hợp lệ. Chỉ dùng chữ, số, - và _, dài 1-64 ký tự.');
       return;
     }
-    // Change the URL first, then load that exact note. This makes
-    // changing the path always load different content.
+    
     if (window.location.pathname !== '/' + name) {
       window.history.pushState({}, '', '/' + name);
     }
@@ -112,6 +124,7 @@
   editor.addEventListener('input', function () {
     if (saveTimer) clearTimeout(saveTimer);
     setStatus('Đang gõ...');
+    updateCounts();
     saveTimer = setTimeout(saveNote, 600);
   });
 
@@ -133,7 +146,6 @@
     loadNote(name);
   });
 
-  // Initial load: path name, or /test by default.
   var initial = nameFromPath() || 'test';
   if (!nameFromPath()) {
     window.history.replaceState({}, '', '/test');
