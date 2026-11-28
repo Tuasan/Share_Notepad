@@ -1,0 +1,1 @@
+{"dependencies":{"express":"^4.19.2"},"description":"Shared notepad - one address bar notepad / name, anyone with the same path sees and edits the same note.","engines":{"node":">=18"},"main":"server.js","name":"shared-notepad-render","scripts":{"start":"node server.js"},"version":"1.0.0"}
