@@ -191,7 +191,6 @@ textarea {
   padding: 22px 22px 18px;
   font-size: 17px;
   line-height: 1.8;
-  font-family: Georgia, "Times New Roman", serif;
   color: var(--ink);
   background:
     repeating-linear-gradient(to bottom, transparent 0, transparent 31px, #f0ebe0 31px, #f0ebe0 32px),
