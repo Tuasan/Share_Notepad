@@ -4,22 +4,50 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="shortcut icon" href="https://cdn-icons-png.flaticon.com/128/3899/3899929.png" type="image/png">
-<title>Notepad Share</title>
+<title>Share Notepad</title>
+<meta name="description" content="Notepad chia sẻ: mở notepad / tên-ghi-chú là thấy cùng nội dung, ai có link đều sửa được, tự lưu.">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<header>
-  <h1>Share Notepad</h1>
-</header>
-<main>
-  <div class="bar">
-    <span class="prefix">notepad /</span>
-    <input id="nameInput" type="text" placeholder="test" autocomplete="off" spellcheck="false">
-    <button id="openBtn" type="button">Mở / Tạo</button>
-    <button id="downloadBtn" type="button" class="secondary">Tải .txt</button>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+    </span>
+    <div>
+      <h1>Share Notepad</h1>
+      <p>Ghi chú chia sẻ, mở link là sửa được</p>
+    </div>
   </div>
-  <p id="status" class="status">Nhập tên ghi chú rồi bấm Mở / Tạo.</p>
-  <textarea id="editor" placeholder="Gõ nội dung vào đây, nội dung tự lưu..." spellcheck="false"></textarea>
+  <span class="badge">Không cần đăng nhập</span>
+</header>
+
+<main>
+  <section class="address-card">
+    <label for="nameInput">Địa chỉ ghi chú</label>
+    <div class="bar">
+      <span class="prefix">notepad /</span>
+      <input id="nameInput" type="text" placeholder="test" autocomplete="off" spellcheck="false">
+      <button id="openBtn" type="button">Mở / Tạo</button>
+      <button id="downloadBtn" type="button" class="secondary">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+        Tải .txt
+      </button>
+    </div>
+    <p id="status" class="status">Nhập tên ghi chú rồi bấm Mở / Tạo.</p>
+  </section>
+
+  <section class="editor-card">
+    <div class="editor-head">
+      <span class="note-title" id="noteTitle">/test</span>
+      <span class="count" id="charCount">0 ký tự</span>
+    </div>
+    <textarea id="editor" placeholder="Gõ nội dung vào đây, nội dung tự lưu..." spellcheck="false"></textarea>
+    <div class="editor-foot">
+      <span>Tự lưu khi bạn gõ</span>
+      <span id="wordCount">0 từ</span>
+    </div>
+  </section>
 </main>
 <script src="/app.js"></script>
 </body>
