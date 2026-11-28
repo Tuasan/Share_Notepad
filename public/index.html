@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared Notepad</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>Shared Notepad</h1>
+</header>
+<main>
+  <div class="bar">
+    <span class="prefix">notepad /</span>
+    <input id="nameInput" type="text" placeholder="test" autocomplete="off" spellcheck="false">
+    <button id="openBtn" type="button">Mở / Tạo</button>
+    <button id="downloadBtn" type="button" class="secondary">Tải .txt</button>
+  </div>
+  <p id="status" class="status">Nhập tên ghi chú rồi bấm Mở / Tạo.</p>
+  <textarea id="editor" placeholder="Gõ nội dung vào đây, nội dung tự lưu..." spellcheck="false"></textarea>
+  <p class="hint">Ai vào đúng đường dẫn này cũng thấy cùng nội dung và sửa được. Đổi tên trên dòng notepad / ... rồi bấm Mở / Tạo để mở ghi chú khác.</p>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
