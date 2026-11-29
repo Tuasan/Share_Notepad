@@ -363,7 +363,7 @@ textarea {
   display: block;
   width: 100%;
   min-height: 58vh;
-  padding: 16px 24px;
+  padding: 11px 25px;
   font-size: 17px;
   line-height: 32px;
   font-family: var(--editor-font);
