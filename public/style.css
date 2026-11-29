@@ -16,7 +16,7 @@
   --ok: #059669;
   --warn: #d97706;
   --danger: #dc2626;
-  --editor-font: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --editor-font: "Newsreader", Georgia, "Times New Roman", serif;
 }
 
 [data-theme="dark"] {
@@ -371,7 +371,7 @@ textarea {
   padding: 10px 24px;
   font-size: 14.5px;
   line-height: 32px;
-  font-family: var(--editor-font);
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   color: var(--ink);
   background:
     repeating-linear-gradient(
