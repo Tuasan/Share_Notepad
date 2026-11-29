@@ -38,10 +38,10 @@
 
   // Switch editor font between Serif and Monospace
   fontToggleBtn.addEventListener('click', function () {
-    editor.classList.toggle('mono-mode');
-    var isMono = editor.classList.contains('mono-mode');
-    showToast(isMono ? 'Switched to Monospace font' : 'Switched to Serif font');
-  });
+    editor.classList.toggle('serif-mode');
+    var isSerif = editor.classList.contains('serif-mode');
+    showToast(isSerif ? 'Switched to Serif font' : 'Switched to Monospace font');
+});
 
   function showToast(msg) {
     if (!toastEl) return;
