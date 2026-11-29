@@ -36,12 +36,19 @@
     }
   });
 
-  // Switch editor font between Serif and Monospace
+  // Restore font preference (default is Monospace)
+  var savedFont = localStorage.getItem('notepad_font');
+  if (savedFont === 'serif') {
+    editor.classList.add('serif-mode');
+  }
+
+  // Switch editor font between Monospace (default) and Serif
   fontToggleBtn.addEventListener('click', function () {
     editor.classList.toggle('serif-mode');
     var isSerif = editor.classList.contains('serif-mode');
+    localStorage.setItem('notepad_font', isSerif ? 'serif' : 'mono');
     showToast(isSerif ? 'Switched to Serif font' : 'Switched to Monospace font');
-});
+  });
 
   function showToast(msg) {
     if (!toastEl) return;
