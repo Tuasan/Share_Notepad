@@ -8,8 +8,8 @@ const DATA_DIR = path.join(__dirname, 'data');
 const DATA_FILE = path.join(DATA_DIR, 'notes.json');
 
 const SAMPLE_TEST = [
-  'Ghi chú mẫu - /test',
-  'Lưu ý: ai có link đều sửa được, nên đừng ghi mật khẩu hay thông tin nhạy cảm vào đây.'
+  'Sample note - /test',
+  'Note: Anyone with the link can edit this page, so avoid storing passwords or sensitive data here.'
 ].join('\n');
 
 let notes = {};
