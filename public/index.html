@@ -1,54 +1,113 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="shortcut icon" href="https://cdn-icons-png.flaticon.com/128/3899/3899929.png" type="image/png">
-<title>Share Notepad</title>
-<meta name="description" content="Notepad chia sẻ: mở notepad / tên-ghi-chú là thấy cùng nội dung, ai có link đều sửa được, tự lưu.">
-<link rel="stylesheet" href="/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Share Notepad — Instant Shared Notes</title>
+  <meta name="description" content="Shared notepad: open notepad / note-name to view and edit the same content instantly. Auto-saved, no login required.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<header class="topbar">
-  <div class="brand">
-    <span class="logo" aria-hidden="true">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-    </span>
-    <div>
-      <h1>Share Notepad</h1>
-      <p>Ghi chú chia sẻ, mở link là sửa được</p>
-    </div>
-  </div>
-  <span class="badge">Không cần đăng nhập</span>
-</header>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
 
-<main>
-  <section class="address-card">
-    <label for="nameInput">Địa chỉ ghi chú</label>
-    <div class="bar">
-      <span class="prefix">notepad /</span>
-      <input id="nameInput" type="text" placeholder="test" autocomplete="off" spellcheck="false">
-      <button id="openBtn" type="button">Mở / Tạo</button>
-      <button id="downloadBtn" type="button" class="secondary">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
-        Tải .txt
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9"/>
+          <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+        </svg>
+      </span>
+      <div>
+        <h1>Share Notepad</h1>
+        <p>No login required • Share the link to collaborate</p>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button id="copyLinkBtn" type="button" class="btn-ghost" title="Copy shareable link">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <span>Copy link</span>
+      </button>
+      <button id="themeToggle" type="button" class="btn-icon" aria-label="Toggle light/dark theme" title="Toggle Light / Dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
       </button>
     </div>
-    <p id="status" class="status">Nhập tên ghi chú rồi bấm Mở / Tạo.</p>
-  </section>
+  </header>
 
-  <section class="editor-card">
-    <div class="editor-head">
-      <span class="note-title" id="noteTitle">/test</span>
-      <span class="count" id="charCount">0 ký tự</span>
-    </div>
-    <textarea id="editor" placeholder="Gõ nội dung vào đây, nội dung tự lưu..." spellcheck="false"></textarea>
-    <div class="editor-foot">
-      <span>Tự lưu khi bạn gõ</span>
-      <span id="wordCount">0 từ</span>
-    </div>
-  </section>
-</main>
-<script src="/app.js"></script>
+  <main>
+    <section class="address-card">
+      <div class="address-top">
+        <label for="nameInput">Note address</label>
+        <span class="shortcut-hint">Press <kbd>Enter</kbd> to jump</span>
+      </div>
+
+      <div class="bar">
+        <div class="url-group">
+          <span class="prefix">notepad /</span>
+          <input id="nameInput" type="text" placeholder="enter-note-name" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="bar-buttons">
+          <button id="openBtn" type="button" class="btn-primary">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            Open / Create
+          </button>
+          <button id="downloadBtn" type="button" class="btn-secondary" title="Download as .txt file">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+            <span>Download .txt</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="status-row">
+        <p id="status" class="status" data-state="idle">Enter a note name and click Open / Create.</p>
+      </div>
+    </section>
+
+    <section class="editor-card">
+      <div class="editor-head">
+        <div class="editor-title-group">
+          <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="note-title" id="noteTitle">/test</span>
+        </div>
+
+        <div class="editor-tools">
+          <button id="fontToggleBtn" type="button" class="tool-btn" title="Switch between Serif and Monospace font">
+            Aa
+          </button>
+          <button id="copyTextBtn" type="button" class="tool-btn" title="Copy all text">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            <span>Copy text</span>
+          </button>
+        </div>
+      </div>
+
+      <textarea id="editor" placeholder="Start typing here... Changes are saved automatically." spellcheck="false"></textarea>
+
+      <div class="editor-foot">
+        <span class="autosave-label">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          Auto-saves after you stop typing
+        </span>
+        <div class="stats">
+          <span id="wordCount">0 words</span>
+          <span class="sep">•</span>
+          <span id="charCount">0 chars</span>
+        </div>
+      </div>
+    </section>
+
+    <p class="hint">
+      <strong>Security notice:</strong> Anyone with this exact URL can view and edit this note. Do not store passwords or sensitive information here.
+    </p>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
 </body>
 </html>
