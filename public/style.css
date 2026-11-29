@@ -16,7 +16,7 @@
   --ok: #059669;
   --warn: #d97706;
   --danger: #dc2626;
-  --editor-font: "Newsreader", Georgia, "Times New Roman", serif;
+  --editor-font: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 [data-theme="dark"] {
