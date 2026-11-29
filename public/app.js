@@ -2,26 +2,69 @@
   var nameInput = document.getElementById('nameInput');
   var openBtn = document.getElementById('openBtn');
   var downloadBtn = document.getElementById('downloadBtn');
+  var copyLinkBtn = document.getElementById('copyLinkBtn');
+  var copyTextBtn = document.getElementById('copyTextBtn');
+  var fontToggleBtn = document.getElementById('fontToggleBtn');
+  var themeToggle = document.getElementById('themeToggle');
   var editor = document.getElementById('editor');
   var statusEl = document.getElementById('status');
   var noteTitleEl = document.getElementById('noteTitle');
   var charCountEl = document.getElementById('charCount');
   var wordCountEl = document.getElementById('wordCount');
-
-  function updateCounts() {
-    var text = editor.value || '';
-    if (charCountEl) charCountEl.textContent = text.length.toLocaleString('vi-VN') + ' ký tự';
-    if (wordCountEl) {
-      var words = text.trim() ? text.trim().split(/\s+/).length : 0;
-      wordCountEl.textContent = words.toLocaleString('vi-VN') + ' từ';
-    }
-    if (noteTitleEl && currentName) noteTitleEl.textContent = '/' + currentName;
-  }
+  var toastEl = document.getElementById('toast');
 
   var currentName = '';
   var saveTimer = null;
+  var toastTimer = null;
   var loading = false;
   var lastSaved = '';
+
+  // Restore Light / Dark theme preference
+  var savedTheme = localStorage.getItem('notepad_theme');
+  if (savedTheme === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+
+  themeToggle.addEventListener('click', function () {
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    if (isDark) {
+      document.documentElement.removeAttribute('data-theme');
+      localStorage.setItem('notepad_theme', 'light');
+    } else {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      localStorage.setItem('notepad_theme', 'dark');
+    }
+  });
+
+  // Switch editor font between Serif and Monospace
+  fontToggleBtn.addEventListener('click', function () {
+    editor.classList.toggle('mono-mode');
+    var isMono = editor.classList.contains('mono-mode');
+    showToast(isMono ? 'Switched to Monospace font' : 'Switched to Serif font');
+  });
+
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toastEl.classList.remove('show');
+    }, 2200);
+  }
+
+  function updateCounts() {
+    var text = editor.value || '';
+    if (charCountEl) {
+      var chars = text.length;
+      charCountEl.textContent = chars.toLocaleString('en-US') + (chars === 1 ? ' char' : ' chars');
+    }
+    if (wordCountEl) {
+      var words = text.trim() ? text.trim().split(/\s+/).length : 0;
+      wordCountEl.textContent = words.toLocaleString('en-US') + (words === 1 ? ' word' : ' words');
+    }
+    if (noteTitleEl && currentName) noteTitleEl.textContent = '/' + currentName;
+  }
 
   function validName(name) {
     return /^[A-Za-z0-9][A-Za-z0-9-_]{0,63}$/.test(name);
@@ -36,8 +79,9 @@
     return hh + ':' + mm + ' ' + dd + '-' + mo;
   }
 
-  function setStatus(text) {
+  function setStatus(text, state) {
     statusEl.textContent = text;
+    statusEl.setAttribute('data-state', state || 'idle');
   }
 
   function nameFromPath() {
@@ -47,35 +91,38 @@
 
   function loadNote(name) {
     if (!validName(name)) {
-      setStatus('Tên ghi chú không hợp lệ. Chỉ dùng chữ, số, - và _, dài 1-64 ký tự.');
+      setStatus('Invalid note name. Use letters, numbers, - and _ only (1–64 chars).', 'error');
       return;
     }
     loading = true;
     currentName = name;
     nameInput.value = name;
-    setStatus('Đang mở /' + name + '...');
+    document.title = '/' + name + ' — Share Notepad';
+    setStatus('Opening /' + name + '...', 'busy');
+
     fetch('/api/notes/' + encodeURIComponent(name))
-      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
+      .then(function (r) {
+        return r.json().then(function (d) { return { ok: r.ok, data: d }; });
+      })
       .then(function (res) {
         loading = false;
         if (!res.ok) {
-          setStatus(res.data.error || 'Không mở được ghi chú.');
+          setStatus(res.data.error || 'Could not open note.', 'error');
           return;
         }
-        // This is the key fix: always replace the editor with the loaded note.
         editor.value = res.data.content || '';
         lastSaved = editor.value;
         updateCounts();
         if (res.data.created) {
-          setStatus('Đã tạo ghi chú mới /' + name + ' - input...');
+          setStatus('Created new note /' + name + ' — start typing, changes auto-save.', 'idle');
         } else {
-          setStatus('Đã mở ghi chú /' + name + '.');
+          setStatus('Opened note /' + name + '.', 'idle');
         }
         editor.focus();
       })
       .catch(function () {
         loading = false;
-        setStatus('Lỗi mạng, không mở được ghi chú.');
+        setStatus('Network error, could not load note.', 'error');
       });
   }
 
@@ -83,33 +130,37 @@
     if (!currentName || loading) return;
     var content = editor.value;
     if (content === lastSaved) return;
-    setStatus('Đang lưu...');
+    setStatus('Saving changes...', 'busy');
+
     fetch('/api/notes/' + encodeURIComponent(currentName), {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ content: content })
     })
-      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (!r.ok) throw new Error('Save failed');
+        return r.json();
+      })
       .then(function () {
         lastSaved = content;
-        setStatus('Đã lưu ' + timeText(new Date()));
+        setStatus('Saved at ' + timeText(new Date()), 'idle');
       })
       .catch(function () {
-        setStatus('Lưu thất bại, sẽ thử lại khi bạn gõ tiếp.');
+        setStatus('Save failed, will retry when you keep typing.', 'error');
       });
   }
 
   function openFromInput() {
     var name = nameInput.value.trim();
     if (!name) {
-      setStatus('Nhập tên ghi chú trước, ví dụ test.');
+      setStatus('Please enter a note name first, e.g. test', 'error');
+      nameInput.focus();
       return;
     }
     if (!validName(name)) {
-      setStatus('Tên ghi chú không hợp lệ. Chỉ dùng chữ, số, - và _, dài 1-64 ký tự.');
+      setStatus('Invalid note name. Use letters, numbers, - and _ only (1–64 chars).', 'error');
       return;
     }
-    
     if (window.location.pathname !== '/' + name) {
       window.history.pushState({}, '', '/' + name);
     }
@@ -123,7 +174,7 @@
 
   editor.addEventListener('input', function () {
     if (saveTimer) clearTimeout(saveTimer);
-    setStatus('Đang gõ...');
+    setStatus('Typing...', 'busy');
     updateCounts();
     saveTimer = setTimeout(saveNote, 600);
   });
@@ -139,6 +190,23 @@
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
+    showToast('Downloaded ' + currentName + '.txt');
+  });
+
+  copyLinkBtn.addEventListener('click', function () {
+    navigator.clipboard.writeText(window.location.href).then(function () {
+      showToast('Shareable link copied to clipboard!');
+    });
+  });
+
+  copyTextBtn.addEventListener('click', function () {
+    if (!editor.value) {
+      showToast('Note is empty');
+      return;
+    }
+    navigator.clipboard.writeText(editor.value).then(function () {
+      showToast('Note content copied to clipboard!');
+    });
   });
 
   window.addEventListener('popstate', function () {
