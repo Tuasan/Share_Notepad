@@ -47,7 +47,6 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Ẩn hoàn toàn các đốm loang màu nền */
 .bg-glow,
 .window-dots {
   display: none !important;
@@ -365,7 +364,6 @@ input:focus { outline: none; }
   border-color: var(--border-strong);
 }
 
-/* Giấy trắng sạch với dòng kẻ mảnh 32px */
 textarea {
   display: block;
   width: 100%;
